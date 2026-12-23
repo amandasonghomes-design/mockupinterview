@@ -5,20 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 面试模拟：数据采集与建模案例全集</title>
 <style>
-:root{--bg:#f6f4ef;--card:#fff;--ink:#1f2328;--muted:#5d6670;--accent:#2f5d8a;--accent2:#b5651d;--line:#e4e0d8;--iv:#eef3f9;--cd:#fbf6ee}
-@media (prefers-color-scheme:dark){:root{--bg:#15171a;--card:#1e2126;--ink:#e8e6e3;--muted:#a3a9b1;--accent:#7fb0e0;--accent2:#e3a466;--line:#30343a;--iv:#1d2733;--cd:#2b2520}}
+:root{--card:rgba(255,255,255,.86);--ink:#1f2a3d;--muted:#55607a;--accent:#3b5fa8;--accent2:#a05a8c;--line:rgba(120,140,200,.25);--iv:rgba(226,236,252,.9);--cd:rgba(248,235,246,.9)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
-header{padding:40px 20px 24px;text-align:center;background:linear-gradient(135deg,#2f5d8a,#4a7fb0);color:#fff}
-header h1{margin:0 0 8px;font-size:1.6rem;line-height:1.3}
+body{margin:0;background:#e9eefa;color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(240,244,255,.55),rgba(240,244,255,.55)),url(bg.webp) 22% center/cover no-repeat}
+header{position:relative;text-align:center;color:var(--ink)}
+.hero{display:block;width:100%;aspect-ratio:2288/1088;object-fit:cover;max-height:420px;-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
+.title{margin:-28px auto 8px;max-width:760px;padding:16px 20px;background:rgba(255,255,255,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:18px;position:relative;width:calc(100% - 32px)}
+header h1{margin:0 0 6px;font-size:1.5rem;line-height:1.3;color:var(--accent)}
 header p{margin:0;opacity:.85;font-size:.95rem}
-nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 14px;background:rgba(236,241,253,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
 nav a{flex:0 0 auto;padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--accent);text-decoration:none;font-size:.9rem;white-space:nowrap}
 nav a:active{background:var(--accent);color:#fff}
 main{max-width:820px;margin:0 auto;padding:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px 8px;margin:0 0 20px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.card{background:var(--card);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:16px;padding:20px 20px 8px;margin:0 0 20px;box-shadow:0 4px 18px rgba(80,100,170,.12)}
 h2{margin:0 0 12px;font-size:1.3rem;color:var(--accent);line-height:1.35}
 h3{margin:22px 0 10px;font-size:1.08rem;color:var(--accent2)}
 p{margin:0 0 14px}
@@ -35,13 +37,14 @@ table{border-collapse:collapse;width:100%;font-size:.92rem}
 th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 th{background:var(--iv)}
 .top{position:fixed;right:16px;bottom:18px;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:1.3rem;box-shadow:0 2px 8px rgba(0,0,0,.2)}
-footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 20px 40px}
+footer{text-align:center;color:var(--ink);font-size:.85rem;padding:10px 20px 40px}
 </style>
 </head>
 <body>
 <header id="top">
-<h1>AI 面试模拟：数据采集与建模案例全集</h1>
-<p>7 cases · follow-up probes · model answers · 中文要点</p>
+<img class="hero" src="bg.webp" alt="A friendly robot waving beside a spaceship in a pastel sky">
+<div class="title"><h1>AI 面试模拟：数据采集与建模案例全集</h1>
+<p>7 cases · follow-up probes · model answers · 中文要点</p></div>
 </header>
 <nav><a href="#s0">框架</a><a href="#s1">开场</a><a href="#s2">流失</a><a href="#s3">欺诈</a><a href="#s4">需求预测</a><a href="#s5">推荐</a><a href="#s6">RAG 客服</a><a href="#s7">预测维护</a><a href="#s8">视觉检测</a><a href="#s9">快问快答</a><a href="#s10">收尾词汇</a></nav>
 <main>
